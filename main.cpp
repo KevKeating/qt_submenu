@@ -1,5 +1,7 @@
 #include <QApplication>
 #include <QLabel>
+#include <QMenu>
+#include <QToolButton>
 #include <QVBoxLayout>
 #include <QWidget>
 
@@ -13,7 +15,25 @@ class MyApp : public QWidget {
 public:
     MyApp(QWidget *parent = nullptr) : QWidget(parent) {
         auto *layout = new QVBoxLayout(this);
-        m_label = new QLabel("This is a label.", this);
+
+        auto *toolButton = new QToolButton(this);
+        toolButton->setText("Menu");
+        toolButton->setPopupMode(QToolButton::InstantPopup);
+
+        auto *menu = new QMenu(this);
+        menu->addAction("menu entry", this, [this]() {
+            m_label->setText("menu entry clicked");
+        });
+
+        auto *submenu = menu->addMenu("submenu");
+        submenu->addAction("submenu entry", this, [this]() {
+            m_label->setText("submenu entry clicked");
+        });
+
+        toolButton->setMenu(menu);
+        layout->addWidget(toolButton);
+
+        m_label = new QLabel("nothing clicked yet", this);
         layout->addWidget(m_label);
     }
 
