@@ -35,7 +35,7 @@ jobs:
       - name: Setup Emscripten
         uses: mymindstorm/setup-emsdk@v14
         with:
-          version: '4.0.7'
+          version: '3.1.56'
           actions-cache-folder: 'emsdk-cache'
 
       - name: Verify Emscripten
@@ -46,27 +46,27 @@ jobs:
         uses: actions/cache@v4
         with:
           path: /opt/qt-host
-          key: qt-host-6.10.2-${{ runner.os }}
+          key: qt-host-6.8.3-${{ runner.os }}
 
       - name: Cache Qt WASM build
         id: cache-qt-wasm
         uses: actions/cache@v4
         with:
           path: /opt/qt-wasm
-          key: qt-wasm-6.10.2-em4.0.7-${{ runner.os }}
+          key: qt-wasm-6.8.3-em3.1.56-${{ runner.os }}
 
-      - name: Download Qt 6.10.2 source
+      - name: Download Qt 6.8.3 source
         if: steps.cache-qt-host.outputs.cache-hit != 'true' || steps.cache-qt-wasm.outputs.cache-hit != 'true'
         run: |
-          wget -q https://download.qt.io/official_releases/qt/6.10/6.10.2/single/qt-everywhere-src-6.10.2.tar.xz
-          tar xf qt-everywhere-src-6.10.2.tar.xz
-          rm qt-everywhere-src-6.10.2.tar.xz
+          wget -q https://download.qt.io/official_releases/qt/6.8/6.8.3/single/qt-everywhere-src-6.8.3.tar.xz
+          tar xf qt-everywhere-src-6.8.3.tar.xz
+          rm qt-everywhere-src-6.8.3.tar.xz
 
       - name: Build Qt host
         if: steps.cache-qt-host.outputs.cache-hit != 'true'
         run: |
           mkdir -p build-qt-host && cd build-qt-host
-          ../qt-everywhere-src-6.10.2/configure \
+          ../qt-everywhere-src-6.8.3/configure \
             -prefix /opt/qt-host \
             -release \
             -nomake examples \
@@ -80,7 +80,7 @@ jobs:
         if: steps.cache-qt-wasm.outputs.cache-hit != 'true'
         run: |
           mkdir -p build-qt-wasm && cd build-qt-wasm
-          ../qt-everywhere-src-6.10.2/configure \
+          ../qt-everywhere-src-6.8.3/configure \
             -prefix /opt/qt-wasm \
             -qt-host-path /opt/qt-host \
             -platform wasm-emscripten \
