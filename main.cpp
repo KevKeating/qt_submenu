@@ -17,8 +17,6 @@ public:
         layout->addWidget(m_label);
     }
 
-    QString labelContents() const { return m_label->text(); }
-
 private:
     QLabel *m_label;
 };
@@ -27,16 +25,6 @@ MyApp &get_app_instance() {
     static MyApp instance;
     return instance;
 }
-
-std::string get_label_contents() {
-    return get_app_instance().labelContents().toStdString();
-}
-
-#ifdef __EMSCRIPTEN__
-EMSCRIPTEN_BINDINGS(my_app) {
-    emscripten::function("get_label_contents", &get_label_contents);
-}
-#endif
 
 int main(int argc, char *argv[]) {
     QApplication app(argc, argv);
