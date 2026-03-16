@@ -10,3 +10,7 @@ find_package(Qt6 REQUIRED COMPONENTS Widgets)
 qt_add_executable(qt_submenu main.cpp)
 
 target_link_libraries(qt_submenu PRIVATE Qt6::Widgets)
+
+if(EMSCRIPTEN)
+    target_link_options(qt_submenu PRIVATE -sASYNCIFY)
+endif()
